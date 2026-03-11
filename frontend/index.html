@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinh Ảnh & Khử Nhiễu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Sinh Ảnh & Khử Nhiễu</h1>
+            <p>Ứng dụng sinh ảnh từ text và khử nhiễu</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="generate">Sinh Ảnh</button>
+            <button class="tab-btn" data-tab="enhance">Khử Nhiễu</button>
+            <button class="tab-btn" data-tab="history">Lịch Sử</button>
+        </div>
+
+        <main>
+            <!-- Generate Tab -->
+            <section id="generate" class="tab-pane active">
+                <h2>Sinh Ảnh từ Mô Tả</h2>
+                <textarea id="prompt" placeholder="Nhập mô tả ảnh..." rows="3"></textarea>
+                <small id="charCount">0/500</small>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;">
+                    <select id="genStyle">
+                        <option value="">Chọn style...</option>
+                        <option value="photorealistic">Photorealistic</option>
+                        <option value="cartoon">Cartoon</option>
+                        <option value="fantasy">Fantasy</option>
+                    </select>
+                    <select id="genQuality">
+                        <option value="512">512x512</option>
+                        <option value="768" selected>768x768</option>
+                        <option value="1024">1024x1024</option>
+                    </select>
+                </div>
+
+                <button id="genBtn" class="btn-primary">Sinh Ảnh</button>
+                <div id="genLoader" style="display:none;">⏳ Đang xử lý...</div>
+                <div id="genError" class="error" style="display:none;"></div>
+                <div id="genResult" style="display:none;">
+                    <img id="genImage" alt="Generated">
+                    <button onclick="downloadImage('gen')">Tải xuống</button>
+                    <button onclick="saveToHistory('generate')">Lưu lịch sử</button>
+                </div>
+            </section>
+
+            <!-- Enhance Tab -->
+            <section id="enhance" class="tab-pane">
+                <h2>Khử Nhiễu</h2>
+                <div id="uploadArea" class="upload-area">
+                    <input type="file" id="uploadImage" accept="image/*" style="display:none;">
+                    <p>Kéo thả ảnh hoặc click để chọn</p>
+                </div>
+                <img id="previewImg" style="max-width:300px; margin:10px 0; display:none;">
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;">
+                    <select id="enhanceMethod">
+                        <option value="denoise">Denoise</option>
+                        <option value="upscale">Upscale</option>
+                        <option value="enhance">Enhance</option>
+                    </select>
+                    <input type="range" id="enhanceStrength" min="0.5" max="2" step="0.1" value="1">
+                </div>
+
+                <button id="enhanceBtn" class="btn-primary" disabled>Xử Lý Ảnh</button>
+                <div id="enhanceLoader" style="display:none;">⏳ Đang xử lý...</div>
+                <div id="enhanceError" class="error" style="display:none;"></div>
+                <div id="enhanceResult" style="display:none;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4>Gốc</h4>
+                            <img id="originalImg" alt="Original" style="max-width:100%;">
+                        </div>
+                        <div>
+                            <h4>Sau xử lý</h4>
+                            <img id="enhancedImg" alt="Enhanced" style="max-width:100%;">
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <button onclick="downloadImage('enhance')">Tải xuống</button>
+                        <button onclick="saveToHistory('enhance')">Lưu lịch sử</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Tab -->
+            <section id="history" class="tab-pane">
+                <h2>Lịch Sử</h2>
+                <select id="historyFilter" style="margin-bottom: 10px;">
+                    <option value="all">Tất cả</option>
+                    <option value="generate">Sinh ảnh</option>
+                    <option value="enhance">Khử nhiễu</option>
+                </select>
+                <button onclick="clearHistory()" style="float:right;">Xóa lịch sử</button>
+                <div id="historyContainer" style="clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 20px;">
+                    <p>Chưa có lịch sử</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Đồ Án Cuối Môn 2026 | AI Image Generator</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
